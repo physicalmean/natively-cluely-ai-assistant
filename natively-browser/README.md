@@ -56,20 +56,20 @@ when a capture is triggered.
 
 ```bash
 cd natively-browser
-npm install
-npm run build       # → dist/  (esbuild, same toolchain as the desktop app)
+pnpm install
+pnpm run build       # → dist/  (esbuild, same toolchain as the desktop app)
 ```
 
 Other scripts:
 
 ```bash
-npm run typecheck   # tsc --noEmit (strict)
-npm test            # compiles pure modules to dist-test/ then runs node --test
+pnpm run typecheck   # tsc --noEmit (strict)
+pnpm test            # compiles pure modules to dist-test/ then runs node --test
 ```
 
 ## Dev-load (unpacked)
 
-1. `npm run build`
+1. `pnpm run build`
 2. Open `chrome://extensions`
 3. Toggle **Developer mode** (top right)
 4. Click **Load unpacked** → select `natively-browser/dist`

@@ -5,7 +5,7 @@ import { spawnSync } from 'child_process';
 
 // Native modules built against the system Node ABI instead of Electron's cause
 // a startup crash with NODE_MODULE_VERSION mismatch on require(). Common trigger:
-// `npm rebuild` (skips postinstall), `npm install --ignore-scripts`, or a system
+// `npm rebuild` (skips postinstall), `pnpm install --ignore-scripts`, or a system
 // Node upgrade after a previous successful build. In dev, recover automatically.
 const GUARDED_MODULES = ['better-sqlite3', 'keytar'];
 
@@ -92,7 +92,7 @@ export function ensureNativeModuleAbi(): void {
   if (!rebuildBin) {
     console.error(
       '[NativeModuleGuard] electron-rebuild not found in node_modules. ' +
-        'Run: npm install, then: npx electron-rebuild -f -w better-sqlite3,keytar'
+        'Run: pnpm install, then: pnpm exec electron-rebuild -f -w better-sqlite3,keytar'
     );
     app.exit(1);
     return;
@@ -113,7 +113,7 @@ export function ensureNativeModuleAbi(): void {
   if (result.status !== 0) {
     console.error(
       `[NativeModuleGuard] electron-rebuild exited with code ${result.status}. ` +
-        'Manual recovery: npx electron-rebuild -f -w better-sqlite3,keytar'
+        'Manual recovery: pnpm exec electron-rebuild -f -w better-sqlite3,keytar'
     );
     app.exit(1);
     return;

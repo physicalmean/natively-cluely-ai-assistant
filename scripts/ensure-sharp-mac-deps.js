@@ -5,8 +5,9 @@ const os = require('os');
 const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..');
-const lockfile = JSON.parse(fs.readFileSync(path.join(rootDir, 'package-lock.json'), 'utf8'));
-const sharpOptionalDeps = lockfile.packages?.['node_modules/sharp']?.optionalDependencies;
+const sharpPackagePath = path.join(rootDir, 'node_modules', 'sharp', 'package.json');
+const sharpPackage = JSON.parse(fs.readFileSync(sharpPackagePath, 'utf8'));
+const sharpOptionalDeps = sharpPackage.optionalDependencies;
 
 if (process.platform !== 'darwin') {
   console.log('[ensure-sharp-mac-deps] Skipping; macOS packages are only needed on darwin builds.');
@@ -14,7 +15,7 @@ if (process.platform !== 'darwin') {
 }
 
 if (!sharpOptionalDeps) {
-  throw new Error('Could not find sharp optionalDependencies in package-lock.json.');
+  throw new Error('Could not find sharp optionalDependencies in node_modules/sharp/package.json.');
 }
 
 const nodeModulesDir = path.join(rootDir, 'node_modules');

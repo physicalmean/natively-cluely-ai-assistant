@@ -21,7 +21,7 @@
 // this proves the gates on a real backend.
 //
 // Run (same env vars as the thesis E2E — see scripts/e2e-thesis-real-path.js):
-//   npm run build:electron
+//   pnpm run build:electron
 //   RUN_NATIVELY_API_E2E=1 NATIVELY_API_KEY=<key> \
 //     [E2E_RESUME=/abs/path/resume.pdf] [E2E_JD=/abs/path/jd.pdf] \
 //     ./node_modules/.bin/electron scripts/e2e-profile-jd-real-path.js

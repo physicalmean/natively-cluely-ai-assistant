@@ -216,7 +216,7 @@ export class DatabaseManager {
      * Translate an init failure into a single, actionable log line. The most
      * common fatal cause is a native-module architecture mismatch (an x86_64
      * better-sqlite3 binary loaded under the arm64 Electron runtime, typically
-     * produced by an `npm install` that ran under a Rosetta shell).
+     * produced by an `pnpm install` that ran under a Rosetta shell).
      */
     private reportInitFailure(error: unknown): void {
         const err = error as NodeJS.ErrnoException;
@@ -230,7 +230,7 @@ export class DatabaseManager {
                 '[DatabaseManager] FATAL: native module (better-sqlite3) failed to load — the compiled ' +
                 'binary architecture does not match the Electron runtime. Local database is DISABLED ' +
                 '(meeting history, modes, and notes will not persist this session).\n' +
-                '  Fix: run `npm run rebuild:native` from a native (non-Rosetta) terminal, then restart the app.'
+                '  Fix: run `pnpm run rebuild:native` from a native (non-Rosetta) terminal, then restart the app.'
             );
         } else {
             console.error(

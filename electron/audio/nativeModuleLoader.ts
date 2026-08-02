@@ -106,7 +106,7 @@ function validateNativeModule(mod: any): asserts mod is NativeModule {
             console.warn(
                 `[nativeModuleLoader] WARNING: optional method "${fn}" not found in binary — ` +
                 `Dodo license validation/deactivation will be unavailable until binary is rebuilt. ` +
-                `Run \`npm run build:native\` to refresh the Rust native module.`
+                `Run \`pnpm run build:native\` to refresh the Rust native module.`
             );
         }
     }
@@ -148,7 +148,7 @@ function validateNativeModule(mod: any): asserts mod is NativeModule {
 
 /**
  * Maps platform+arch to the NAPI-RS compiled binary name.
- * These filenames are produced by \`npx napi build\` in native-module/.
+ * These filenames are produced by \`pnpm exec napi build\` in native-module/.
  * Naming convention: index.<platform>-<arch>-<abi>.node
  */
 function getNativeBinaryName(): string {

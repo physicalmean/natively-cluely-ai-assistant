@@ -7,7 +7,7 @@
 // (no NATIVELY_API_KEY needed) so it can run with the keys already in .env.
 //
 // Run:
-//   npm run build:electron
+//   pnpm run build:electron
 //   ./node_modules/.bin/electron scripts/smoke-okf-live-thesis.js
 'use strict';
 

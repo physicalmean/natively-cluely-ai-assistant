@@ -6,26 +6,41 @@
 // so the two paths cannot drift. Resolve per invocation — never cache the
 // result — because keys can be added, changed, or removed mid-session.
 
+import { createRequire } from 'module';
 import { TRIAL_SENTINEL_KEY } from '../config/constants';
 import { CredentialsManager } from './CredentialsManager';
-import type { SearchProvider } from '../../premium/electron/knowledge/CompanyResearchEngine';
+
+type SearchProvider = {
+  search?: (query: string, options?: unknown) => Promise<unknown>;
+  [key: string]: unknown;
+};
+
+const runtimeRequire = createRequire(__filename);
+
+function optionalPremiumRequire(modulePath: string): any | null {
+  try {
+    return runtimeRequire(modulePath);
+  } catch {
+    return null;
+  }
+}
 
 export function resolveCompanySearchProvider(): SearchProvider | null {
   const cm = CredentialsManager.getInstance();
 
   const tavilyApiKey = cm.getTavilyApiKey();
   if (tavilyApiKey) {
-    const {
-      TavilySearchProvider,
-    } = require('../../premium/electron/knowledge/TavilySearchProvider');
+    const { TavilySearchProvider } =
+      optionalPremiumRequire('../../premium/electron/knowledge/TavilySearchProvider') ?? {};
+    if (!TavilySearchProvider) return null;
     return new TavilySearchProvider(tavilyApiKey);
   }
 
   const nativelyKey = cm.getNativelyApiKey();
   if (nativelyKey) {
-    const {
-      NativelySearchProvider,
-    } = require('../../premium/electron/knowledge/NativelySearchProvider');
+    const { NativelySearchProvider } =
+      optionalPremiumRequire('../../premium/electron/knowledge/NativelySearchProvider') ?? {};
+    if (!NativelySearchProvider) return null;
     // Pass the real trial token when the key is the __trial__ sentinel so the
     // server can authenticate via x-trial-token instead of the invalid key.
     const trialToken = nativelyKey === TRIAL_SENTINEL_KEY ? cm.getTrialToken() : undefined;

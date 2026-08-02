@@ -16,10 +16,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
+
+      - name: Enable pnpm
+        run: corepack enable
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       # Belt-and-suspenders: confirm postinstall produced correct-arch
       # binaries. CI runners are macos-latest (arm64), so x86_64 here
@@ -29,13 +32,13 @@ jobs:
         run: node scripts/verify-native-arch.js
 
       - name: Typecheck Electron main process
-        run: npm run typecheck:electron
+        run: pnpm run typecheck:electron
 
       - name: Build renderer
-        run: npm run build
+        run: pnpm run build
 
       - name: Build Electron main process
-        run: npm run build:electron
+        run: pnpm run build:electron
 
       - name: Verify packaged entrypoint exists
         run: test -f dist-electron/electron/main.js
@@ -48,13 +51,13 @@ jobs:
         run: node scripts/download-models.js --verify
 
       - name: Verify packaged local fallback assets (source mode)
-        run: npm run verify:packaged-local-assets
+        run: pnpm run verify:packaged-local-assets
 
       - name: Run Electron unit tests
-        run: npm test
+        run: pnpm test
 
       - name: Run intelligence unit tests
-        run: npm run test:intelligence
+        run: pnpm run test:intelligence
 
       # Covers src/lib/__tests__ and src/lib/onboarding/__tests__ (renderer-side
       # onboarding orchestrator/stageCatalog, overlay state, etc.). Previously
@@ -64,7 +67,7 @@ jobs:
       # mirror), so a real production-catalog regression fails CI, not just the
       # hand-maintained mirror.
       - name: Run src/lib unit tests
-        run: npm run test:lib
+        run: pnpm run test:lib
 
   api-smoke:
     # Runs weekly (Monday 09:00 UTC) and on demand via workflow_dispatch.
@@ -84,16 +87,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
+
+      - name: Enable pnpm
+        run: corepack enable
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build Electron (test prerequisite)
-        run: npm run build:electron
+        run: pnpm run build:electron
 
       - name: Run API smoke tests
-        run: npm test -- --test-name-pattern 'Natively API'
+        run: pnpm test -- --test-name-pattern 'Natively API'
         env:
           RUN_NATIVELY_API_E2E: ${{ secrets.RUN_NATIVELY_API_E2E }}
           NATIVELY_API_KEY: ${{ secrets.NATIVELY_API_KEY }}

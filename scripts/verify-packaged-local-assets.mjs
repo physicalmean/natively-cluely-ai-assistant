@@ -121,7 +121,7 @@ function verifySource() {
   const modelsRoot = path.join(repoRoot, 'resources', 'models');
   for (const rel of REQUIRED_MODEL_FILES) checkFile(modelsRoot, rel, 'required model file');
   for (const dir of REQUIRED_PACKAGE_DIRS) {
-    if (!exists(path.join(repoRoot, dir))) errors.push(`Missing required dependency dir: ${dir} (run npm ci)`);
+    if (!exists(path.join(repoRoot, dir))) errors.push(`Missing required dependency dir: ${dir} (run pnpm install --frozen-lockfile)`);
   }
 
   // Assert the asarUnpack/extraResources config still lists what runtime needs.

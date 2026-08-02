@@ -11,7 +11,7 @@
  * under the generic "com.github.Electron" bundle ID, which means the entry
  * is lost the next time electron is reinstalled / node_modules is cleared.
  *
- * Run this script after every `npm install` via `postinstall` in package.json.
+ * Run this script after every `pnpm install` via `postinstall` in package.json.
  * It is idempotent — safe to run multiple times.
  */
 

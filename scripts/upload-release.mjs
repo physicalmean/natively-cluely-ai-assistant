@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/upload-release.mjs
 //
-// Auto-upload the signed .dmg produced by `npm run dist:signed` to the
+// Auto-upload the signed .dmg produced by `pnpm run dist:signed` to the
 // natively release Google Drive folder, via the existing `rclone` remote
 // named `gdrive:`.
 //
@@ -116,7 +116,7 @@ if (candidates.length === 0) {
   fail(
     `no signed .dmg matching version ${version} found.\n` +
     `  Looked in: ${searchDirs.join(', ')}\n` +
-    `  Did \`npm run dist:signed\` finish successfully?`,
+    `  Did \`pnpm run dist:signed\` finish successfully?`,
   );
 }
 // Dedupe by basename (the same file can match multiple patterns if version is bare).

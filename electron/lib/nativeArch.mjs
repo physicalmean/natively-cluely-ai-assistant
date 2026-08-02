@@ -121,7 +121,7 @@ export function resolveTargetPath(rel, { repoRoot, resourcesPath } = {}) {
  *   - Non-darwin platforms: returns `{ ok: true, skipped: true }` (no Rosetta
  *     risk on Linux/Windows; better-sqlite3 prebuilds handle arch themselves).
  *   - Missing .node files: skipped with a warning, NOT counted as a mismatch
- *     (a fresh `npm install` won't have rebuilt yet — that's the rebuild
+ *     (a fresh `pnpm install` won't have rebuilt yet — that's the rebuild
  *     step's job, not this verifier's).
  *   - Mismatched .node files: collected into `mismatches` with the actual
  *     and expected arch, plus the one-line fix the user can copy.
@@ -184,7 +184,7 @@ export function verifyAll(repoRoot = process.cwd(), opts = {}) {
 
 /**
  * End-user-facing message for a packaged-app arch mismatch. An end-user
- * cannot run `npm run rebuild:native`; the only action available is to
+ * cannot run `pnpm run rebuild:native`; the only action available is to
  * reinstall the DMG that matches their Mac's CPU.
  */
 const PACKAGED_REINSTALL_MESSAGE =
@@ -207,7 +207,7 @@ const PACKAGED_REINSTALL_MESSAGE =
 export function buildFixCommand(opts = {}) {
   if (opts.packaged) return PACKAGED_REINSTALL_MESSAGE;
   if (os.platform() === 'darwin') {
-    return 'arch -arm64 npm run rebuild:native';
+    return 'arch -arm64 pnpm run rebuild:native';
   }
-  return 'npm run rebuild:native';
+  return 'pnpm run rebuild:native';
 }

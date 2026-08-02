@@ -8,7 +8,7 @@
 // made; this measures retrieval coverage only.
 //
 // Run:
-//   npm run build:electron
+//   pnpm run build:electron
 //   ./node_modules/.bin/electron scripts/benchmark-thesis-doc-grounded-retrieval.js
 //
 // Output: ./debug-artifacts/okf-thesis-benchmark/retrieval-baseline.json

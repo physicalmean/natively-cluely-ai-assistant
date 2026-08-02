@@ -10,7 +10,7 @@ const zipPath = path.resolve(zipName);
 console.log('--- Preparing Chrome Web Store Build ---');
 
 if (!fs.existsSync(manifestPath)) {
-  console.error(`Error: manifest.json not found at ${manifestPath}. Run 'npm run build' first.`);
+  console.error(`Error: manifest.json not found at ${manifestPath}. Run 'pnpm run build' first.`);
   process.exit(1);
 }
 

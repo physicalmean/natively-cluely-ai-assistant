@@ -98,7 +98,7 @@ function verifyAll(repoRoot = process.cwd(), opts = {}) {
 
 // Packaged-mode reinstall message — kept byte-identical to nativeArch.mjs
 // (parity test asserts both files agree). An end-user cannot run
-// `npm run rebuild:native`; the only action available is to reinstall the
+// `pnpm run rebuild:native`; the only action available is to reinstall the
 // DMG that matches their Mac's CPU.
 const PACKAGED_REINSTALL_MESSAGE =
   'This copy of Natively was built for a different chip than your Mac.\n' +
@@ -112,9 +112,9 @@ const PACKAGED_REINSTALL_MESSAGE =
 function buildFixCommand(opts = {}) {
   if (opts.packaged) return PACKAGED_REINSTALL_MESSAGE;
   if (os.platform() === 'darwin') {
-    return 'arch -arm64 npm run rebuild:native';
+    return 'arch -arm64 pnpm run rebuild:native';
   }
-  return 'npm run rebuild:native';
+  return 'pnpm run rebuild:native';
 }
 
 module.exports = {

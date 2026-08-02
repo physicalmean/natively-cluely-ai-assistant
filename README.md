@@ -584,13 +584,13 @@ cd natively-cluely-ai-assistant
 ### Install Dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### Build Native Audio Module (Rust)
 
 ```bash
-npm run build:native
+pnpm run build:native
 ```
 
 ### Environment Variables
@@ -631,7 +631,7 @@ npm start
 ### Build (Production)
 
 ```bash
-npm run dist
+pnpm run dist
 ```
 
 This runs: Vite build → TypeScript compile → native module build → electron-builder

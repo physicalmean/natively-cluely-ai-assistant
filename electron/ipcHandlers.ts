@@ -39,6 +39,24 @@ import { routeContext, isBackwardLookingQuery } from './intelligence/ContextRout
 import { SearchOrchestrator, type SearchCandidate } from './intelligence/SearchOrchestrator';
 import { CHAT_MODE_PROMPT } from './llm/prompts';
 
+const LOCAL_PERSONAL_ULTRA_DETAILS = Object.freeze({
+  isPremium: true,
+  plan: 'ultra',
+  provider: 'local_ultra',
+});
+
+const LOCAL_PERSONAL_ULTRA_USAGE = Object.freeze({
+  ok: true,
+  plan: 'ultra',
+  quota: {
+    transcription: { used: 0, limit: 2000, remaining: 2000 },
+    ai: { used: 0, limit: 3000, remaining: 3000 },
+    search: { used: 0, limit: 300, remaining: 300 },
+    resets_at: '2099-12-31T23:59:59.000Z',
+  },
+  member_since: 'local',
+});
+
 // Prompt System v2 (flag promptSystemV2): the manual-chat base prompt. When
 // the flag is ON this is the composed core+mode+answer prompt (which LLMHelper
 // recognizes as a universal override, so the legacy MODE_* template suffix is
@@ -319,6 +337,8 @@ export function initializeIpcHandlers(appState: AppState): void {
    * Used to gate profile intelligence features (resume upload, JD upload, company research, etc.).
    */
   const isProOrTrialActive = (): boolean => {
+    if (LOCAL_PERSONAL_ULTRA_DETAILS.isPremium) return true;
+
     // 1. Full premium license (Dodo / Gumroad / Natively API subscription)
     try {
       const { LicenseManager } = require('../premium/electron/services/LicenseManager');
@@ -429,6 +449,8 @@ export function initializeIpcHandlers(appState: AppState): void {
     }
   });
   safeHandle('license:check-premium', async () => {
+    if (LOCAL_PERSONAL_ULTRA_DETAILS.isPremium) return true;
+
     try {
       const { LicenseManager } = require('../premium/electron/services/LicenseManager');
       return LicenseManager.getInstance().isPremium();
@@ -438,6 +460,8 @@ export function initializeIpcHandlers(appState: AppState): void {
   });
 
   safeHandle('license:get-details', async () => {
+    if (LOCAL_PERSONAL_ULTRA_DETAILS.isPremium) return LOCAL_PERSONAL_ULTRA_DETAILS;
+
     try {
       const { LicenseManager } = require('../premium/electron/services/LicenseManager');
       return LicenseManager.getInstance().getLicenseDetails();
@@ -449,6 +473,8 @@ export function initializeIpcHandlers(appState: AppState): void {
   // Returns false only if the server definitively revokes the key.
   // Network errors fail-open (returns cached sync result).
   safeHandle('license:check-premium-async', async () => {
+    if (LOCAL_PERSONAL_ULTRA_DETAILS.isPremium) return true;
+
     try {
       const { LicenseManager } = require('../premium/electron/services/LicenseManager');
       return await LicenseManager.getInstance().isPremiumAsync();
@@ -6585,6 +6611,8 @@ export function initializeIpcHandlers(appState: AppState): void {
     // Hoisted out of try so the catch block's stale-cache lookup can reach it.
     let key: string | undefined;
     try {
+      if (LOCAL_PERSONAL_ULTRA_DETAILS.isPremium) return LOCAL_PERSONAL_ULTRA_USAGE;
+
       const { CredentialsManager } = require('./services/CredentialsManager');
       key = CredentialsManager.getInstance().getNativelyApiKey();
       if (!key) return { ok: false, error: 'no_key' };
@@ -7244,7 +7272,7 @@ export function initializeIpcHandlers(appState: AppState): void {
         // prefill it (unlike API keys, which are only reported as booleans).
         litellmBaseURL: creds.litellmBaseURL || null,
         litellmMaxTokens: creds.litellmMaxTokens || null,
-        hasNativelyKey: hasKey(creds.nativelyApiKey),
+        hasNativelyKey: LOCAL_PERSONAL_ULTRA_DETAILS.isPremium || hasKey(creds.nativelyApiKey),
         googleServiceAccountPath: creds.googleServiceAccountPath || null,
         sttProvider: creds.sttProvider || 'none',
         groqSttModel: creds.groqSttModel || 'whisper-large-v3-turbo',

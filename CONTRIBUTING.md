@@ -77,7 +77,7 @@ Enhancement suggestions are tracked as GitHub issues. When you are creating an e
 
 1. Fork the repo and create your branch from `main`.
 2. Clone your fork locally: `git clone https://github.com/YOUR_USERNAME/natively-cluely-ai-assistant.git`
-3. Install dependencies: `npm install`
+3. Install dependencies: `pnpm install`
 4. Set up your `.env` file (refer to the README for template).
 5. Start the development server: `npm start`
 

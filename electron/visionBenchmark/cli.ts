@@ -40,7 +40,7 @@ async function pickImage(): Promise<string> {
 async function main(): Promise<void> {
   const parsed = args(process.argv.slice(2));
   if (parsed.help) {
-    process.stdout.write('Usage: npm run benchmark:vision -- --image /absolute/screenshot.png [--models ids] [--mode technical-interview] [--runs 10] [--warmups 2]\n');
+    process.stdout.write('Usage: pnpm run benchmark:vision -- --image /absolute/screenshot.png [--models ids] [--mode technical-interview] [--runs 10] [--warmups 2]\n');
     return;
   }
   const imagePath = parsed.image ? path.resolve(String(parsed.image)) : await pickImage();

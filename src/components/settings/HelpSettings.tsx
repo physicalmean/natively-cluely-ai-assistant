@@ -1967,7 +1967,7 @@ hindsight-api`}
                                         <ol className="space-y-1 list-decimal pl-4">
                                             <li>Open your terminal and run:
                                                 <code className="block bg-bg-elevated p-1.5 rounded font-mono text-[9px] my-1 border border-border-subtle overflow-x-auto whitespace-pre">
-                                                    cd natively-browser && npm install && npm run build
+                                                    cd natively-browser && pnpm install && pnpm run build
                                                 </code>
                                             </li>
                                             <li>Navigate to <code className="bg-bg-elevated px-1 font-mono text-[9.5px]">chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>

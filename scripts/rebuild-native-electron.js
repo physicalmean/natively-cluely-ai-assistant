@@ -84,7 +84,7 @@ function main() {
     '--arch', arch,
     '--version', electronVersion,
     '--build-from-source',
-    '--which-module', MODULES.join(','),
+    '--only', MODULES.join(','),
   ];
 
   console.log(

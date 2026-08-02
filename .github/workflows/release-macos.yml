@@ -58,7 +58,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+          cache: 'pnpm'
+
+      - name: Enable pnpm
+        run: corepack enable
 
       - name: Setup Rust (native module)
         uses: dtolnay/rust-toolchain@stable
@@ -66,7 +69,7 @@ jobs:
           targets: x86_64-apple-darwin,aarch64-apple-darwin
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Import Developer ID signing certificate
         env:
@@ -109,17 +112,17 @@ jobs:
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
           # GH token for electron-builder publish (artifacts attach to the release on tag builds).
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # Explicit stages (NOT `npm run dist:signed`): the dist:signed chain re-runs
-        # `npm run build` (rimraf dist dist-electron) which can race electron-builder's
+        # Explicit stages (NOT `pnpm run dist:signed`): the dist:signed chain re-runs
+        # `pnpm run build` (rimraf dist dist-electron) which can race electron-builder's
         # native rebuild and ENOENT on dist-electron at package time. Building the stages
         # first, then invoking electron-builder directly, is the reliable path.
         run: |
           set -euo pipefail
           # create-dmg is required by afterAllArtifactBuild.cjs (DMG rebuild) — install FIRST.
           which create-dmg >/dev/null 2>&1 || brew install create-dmg
-          npm run build
-          npm run build:electron
-          NATIVELY_BUILD_ALL_MAC_ARCHES=1 npm run build:native
+          pnpm run build
+          pnpm run build:electron
+          NATIVELY_BUILD_ALL_MAC_ARCHES=1 pnpm run build:native
           node scripts/ensure-sharp-mac-deps.js
           ./node_modules/.bin/electron-builder --mac --config electron-builder.signed.cjs --publish never
 

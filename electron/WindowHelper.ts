@@ -656,7 +656,7 @@ export class WindowHelper {
       // ready-to-show fires AFTER the NSWindow is attached and the renderer
       // has performed its first paint, so the window is guaranteed live.
       //
-      // Optional: requires the rebuilt native module (npm run build:native).
+      // Optional: requires the rebuilt native module (pnpm run build:native).
       // If the binary predates this method we silently skip; clicks will still
       // soft-activate the panel as before but type:'panel' alone keeps the
       // dock icon out of the way. Existing users see no regression.
@@ -671,7 +671,7 @@ export class WindowHelper {
             console.log('[WindowHelper] Applied stealth NSPanel attributes to overlay');
           } else {
             console.warn(
-              '[WindowHelper] applyStealthToWindow unavailable — rebuild native module (npm run build:native) for full stealth',
+              '[WindowHelper] applyStealthToWindow unavailable — rebuild native module (pnpm run build:native) for full stealth',
             );
           }
         } catch (e) {

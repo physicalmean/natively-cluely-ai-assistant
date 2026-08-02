@@ -15,7 +15,7 @@
 // 0 (all pass) or 1 (any fail).
 //
 // Run:
-//   npm run build:electron
+//   pnpm run build:electron
 //   RUN_NATIVELY_API_E2E=1 NATIVELY_API_KEY=<key> \
 //     ./node_modules/.bin/electron scripts/e2e-document-grounded-real-path.js
 //

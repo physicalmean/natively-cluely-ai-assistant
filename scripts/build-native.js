@@ -115,7 +115,7 @@ if (os.platform() === 'darwin') {
 
     console.log(`\n--- Building for ${target} ---`);
     const extraEnv = clangLibPath ? { LIBRARY_PATH: clangLibPath } : {};
-    runCommand(`npx napi build --platform --target ${target} --release`, extraEnv);
+    runCommand(`pnpm exec napi build --platform --target ${target} --release`, extraEnv);
   }
 
   // Fix hardcoded absolute paths in .node binaries
@@ -129,7 +129,7 @@ if (os.platform() === 'darwin') {
 
 } else {
   console.log(`Building for current platform: ${os.platform()}`);
-  runCommand('npx napi build --platform --release');
+  runCommand('pnpm exec napi build --platform --release');
 
   const artifactMap = {
     win32: {

@@ -51,7 +51,7 @@ const llmIndex = await import(pathToFileURL(path.join(ROOT, 'dist-electron/elect
 const promptsMod = await import(pathToFileURL(path.join(ROOT, 'dist-electron/electron/llm/prompts.js')).href);
 const { planAnswer, formatAnswerPlanForPrompt } = llmIndex;
 const CHAT_MODE_PROMPT = promptsMod.CHAT_MODE_PROMPT;
-if (!CHAT_MODE_PROMPT || !planAnswer) { console.error('Could not load app prompt pieces from dist-electron. Run: npm run build:electron'); process.exit(2); }
+if (!CHAT_MODE_PROMPT || !planAnswer) { console.error('Could not load app prompt pieces from dist-electron. Run: pnpm run build:electron'); process.exit(2); }
 
 // ── App-faithful sampling constants (mirror LLMHelper) ───────────────────────
 const INTERACTIVE_TEMPERATURE = 0.2;

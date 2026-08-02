@@ -361,7 +361,7 @@ export class StealthKeyboardManager {
             if (typeof Ctor !== 'function') {
                 if (isVerboseLogging()) {
                     console.warn(
-                        '[StealthKeyboardManager] StealthKeyboardTap constructor missing from native binary — rebuild with `npm run build:native` for stealth typing'
+                        '[StealthKeyboardManager] StealthKeyboardTap constructor missing from native binary — rebuild with `pnpm run build:native` for stealth typing'
                     );
                 }
                 return null;

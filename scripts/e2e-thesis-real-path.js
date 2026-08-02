@@ -18,7 +18,7 @@
 // DatabaseManager.app.getPath throws) against a throwaway userData dir.
 //
 // Run:
-//   npm run build:electron
+//   pnpm run build:electron
 //   RUN_NATIVELY_API_E2E=1 NATIVELY_API_KEY=<key> \
 //     [E2E_MODEL=natively] [E2E_PDF="/abs/path/thesis.pdf"] \
 //     ./node_modules/.bin/electron scripts/e2e-thesis-real-path.js
